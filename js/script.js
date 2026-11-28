@@ -9,213 +9,217 @@
    ========================================================================== */
 
 const PROJECTS = [
-  {
-    id: 'sql-data-warehouse',
-    title: 'SQL Data Warehouse & Analytics Project',
-    filters: ['mysql'],
-    tech: ['MySQL', 'SQL', 'Data Warehousing'],
-    status: 'completed',
-    description:
-      'Designed and implemented an end-to-end MySQL data warehouse using Medallion Architecture to integrate CRM and ERP data, perform data cleaning, and prepare structured datasets for analytical reporting.',
-    highlights: [
-      'Bronze, Silver, and Gold architecture',
-      'CRM and ERP data integration',
-      'Data cleaning and transformation',
-      'SQL-based Exploratory Data Analysis',
-      'Advanced SQL queries',
-      'Business-oriented analytical datasets'
-    ],
-    image: 'assets/images/mysql-project.png',
-    imageAlt: 'Screenshot placeholder for the SQL Data Warehouse project',
-    repositoryUrl: 'https://github.com/PrithiviRaja2003/sql-data-warehouse',
-    details: [
-      {
-        title: 'Project overview',
-        text: [
-          'An end-to-end MySQL data warehouse built with Medallion Architecture. It integrates CRM and ERP data, cleans and transforms it, and prepares structured datasets for analytical reporting.',
-          'Main objective: turn raw source data into reliable, business-oriented datasets that can be queried and reported on.'
-        ]
-      },
-      {
-        title: 'Business problem',
-        text: [
-          'CRM and ERP data come from separate source systems. They have to be integrated and cleaned before they can support trustworthy analysis and reporting.'
-        ]
-      },
-      {
-        title: 'Dataset information',
-        list: [
-          'Sources: CRM data and ERP data.',
-          'Gold layer used downstream: a customers dimension, a products dimension and a sales fact table.',
-          'In the Power BI project built on this layer, the sales fact table holds 60,398 rows and the customer dimension 18,484 customers.'
-        ]
-      },
-      {
-        title: 'Tools and technologies',
-        list: [
-          'MySQL and SQL for the warehouse, transformations and analysis.',
-          'Medallion Architecture to keep raw, cleaned and business-ready data in separate layers.'
-        ]
-      },
-      {
-        title: 'Technical architecture',
-        flow: ['CRM + ERP sources', 'Bronze', 'Silver', 'Gold', 'Power BI'],
-        list: [
-          'Bronze: raw CRM and ERP data.',
-          'Silver: cleaned and standardised data.',
-          'Gold: business-ready analytical datasets that feed reporting.'
-        ]
-      },
-      {
-        title: 'Implementation',
-        list: [
-          'Bronze, Silver and Gold layers in MySQL.',
-          'CRM and ERP data integration.',
-          'Data cleaning and transformation.',
-          'SQL-based Exploratory Data Analysis.',
-          'Advanced SQL queries on the analytical datasets.'
-        ]
-      }
-    ]
-  },
-  {
-    id: 'sales-customer-dashboard',
-    title: 'Sales & Customer Analytics Dashboard',
-    filters: ['powerbi', 'mysql'],
-    tech: ['Power BI', 'DAX', 'MySQL'],
-    status: 'completed',
-    description:
-      'Developed an interactive Power BI dashboard using Gold-layer datasets from my MySQL data warehouse to analyze sales performance, customer behaviour, and business trends.',
-    highlights: [
-      'Power BI data modeling',
-      'DAX measures and KPI calculations',
-      'Interactive bookmark navigation',
-      'Dynamic view toggles',
-      'Custom tooltips',
-      'Business-focused sales and customer analysis'
-    ],
-    image: 'assets/images/powerbi-dashboard.png',
-    imageAlt: 'Screenshot placeholder for the Sales and Customer Analytics Dashboard',
-    repositoryUrl: 'https://github.com/PrithiviRaja2003/Sales-and-Customer-Dashboard-Power-BI',
-    details: [
-      {
-        title: 'Project overview',
-        text: [
-          'An interactive Power BI report built on the Gold-layer datasets of the MySQL data warehouse. It has Customer Analytics, Product Analytics and Sales Analytics pages, with bookmark navigation, dynamic view toggles and custom tooltips.',
-          'Main objective: analyze sales performance, customer behaviour and business trends in one interactive report.'
-        ]
-      },
-      {
-        title: 'Business problem',
-        text: [
-          'Sales, customer and product questions normally need separate queries. The dashboard brings them into one report so trends and breakdowns can be explored with slicers and hover tooltips.'
-        ]
-      },
-      {
-        title: 'Dataset information',
-        list: [
-          'Source: the Gold layer of the MySQL data warehouse.',
-          'Tables: a customers dimension, a products dimension and a sales fact table (60,398 rows).',
-          'A date table built in DAX supports the time-based visuals and calculations.'
-        ]
-      },
-      {
-        title: 'Tools and technologies',
-        list: [
-          'Power BI for the data model, report pages, bookmarks and tooltips.',
-          'DAX for measures, calculated columns and helper tables.',
-          'MySQL as the source of the Gold-layer data.'
-        ]
-      },
-      {
-        title: 'Technical architecture',
-        flow: ['MySQL Gold layer', 'Power BI data model', 'Report pages and tooltips'],
-        list: [
-          'The model combines a sales fact table with customer, product and date tables.',
-          'Report pages: Customer Analytics, Product Analytics and Sales Analytics.'
-        ]
-      },
-      {
-        title: 'Implementation',
-        list: [
-          'DAX layer: 65 measures, 12 calculated columns and 6 calculated tables, documented in a DAX reference.',
-          'Percentage-of-total measures use REMOVEFILTERS so that other slicers keep working.',
-          'Month-over-month growth uses DATEADD, with an arrow indicator built from text.',
-          'Dynamic titles and labels use SELECTEDVALUE.',
-          'Custom tooltip pages for gender, marital status, country (with flag images), customer acquisition (with a mini trend), product line, product category and maintenance.',
-          'Country flags are SVG images returned by a DAX measure, so they work without internet access.',
-          'Bookmark navigation and dynamic view toggles.'
-        ]
-      },
-      {
-        title: 'Challenges and solutions',
-        list: [
-          { strong: 'Tooltip tables must show every row while one value is hovered.', text: 'A disconnected helper table with no relationships, plus REMOVEFILTERS and SELECTEDVALUE in the measures, keeps all rows visible.' },
-          { strong: 'Customer acquisition has to follow the customer creation date, not the order date.', text: 'An inactive relationship to the date table is switched on inside the measure with USERELATIONSHIP.' },
-          { strong: 'Month labels such as "Mar 2013" sort alphabetically.', text: 'A numeric sort column (year x 100 + month) is used as the sort-by column.' }
-        ]
-      },
-      {
-        title: 'Results and insights',
-        list: [
-          'Total sales of 29.36M from 27,659 orders, for order dates from 29 Dec 2010 to 28 Jan 2014.',
-          'The sales trend peaks in 2013 at 16.34M.',
-          'Customer base of 18,484 customers: 50.54% male, 49.38% female and 0.08% unknown gender.'
-        ]
-      }
-    ]
-  },
-  {
-    id: 'predictive-maintenance',
-    title: 'Predictive Maintenance Dashboard',
-    filters: ['excel'],
-    tech: ['Microsoft Excel', 'Pivot Tables', 'Data Analytics'],
-    status: 'completed',
-    description:
-      'Developed an Excel-based analytical and reporting dashboard to organize maintenance data, monitor operational metrics, and present maintenance-related insights.',
-    highlights: [
-      'Excel-based data analysis',
-      'Pivot Tables',
-      'Excel formulas',
-      'Dashboard development',
-      'Operational metric tracking'
-    ],
-    image: 'assets/images/excel-dashboard.png',
-    imageAlt: 'Screenshot placeholder for the Predictive Maintenance Dashboard',
-    repositoryUrl: 'https://github.com/PrithiviRaja2003/Advanced-Excel-based-Data-Analytics-Project-Predictive-Maintenance-Dashboard',
-    details: [
-      {
-        title: 'Project overview',
-        text: [
-          'An Excel-based analytical and reporting dashboard for maintenance data.',
-          'Main objective: organize maintenance data, monitor operational metrics and present maintenance-related insights.'
-        ]
-      },
-      {
-        title: 'Business problem',
-        text: [
-          'Maintenance data needs to be organized so that operational metrics can be monitored and maintenance-related insights can be presented clearly.'
-        ]
-      },
-      {
-        title: 'Tools and technologies',
-        list: [
-          'Microsoft Excel for analysis, formulas and the dashboard.',
-          'Pivot Tables to summarize the maintenance data.'
-        ]
-      },
-      {
-        title: 'Implementation',
-        list: [
-          'Excel-based data analysis.',
-          'Pivot Tables.',
-          'Excel formulas.',
-          'Dashboard development.',
-          'Operational metric tracking.'
-        ]
-      }
-    ]
-  },
+
+{
+  id: 'sql-data-warehouse',
+  title: 'SQL Data Warehouse & Analytics Project',
+  filters: ['mysql'],
+  tech: ['MySQL', 'SQL', 'Data Warehousing'],
+  status: 'completed',
+
+  description:
+    'Built an end-to-end MySQL data warehouse using Medallion Architecture to integrate CRM and ERP data, clean and transform records, and prepare business-ready datasets for analysis and reporting.',
+
+  highlights: [
+    'Designed a Bronze, Silver, and Gold data warehouse',
+    'Integrated CRM and ERP source data',
+    'Performed data cleaning and transformation using SQL',
+    'Conducted Exploratory Data Analysis and advanced SQL analysis',
+    'Created business-ready fact and dimension tables'
+  ],
+
+  image: 'assets/images/mysql-project.png',
+  imageAlt: 'MySQL data warehouse architecture diagram showing CRM and ERP sources flowing through Bronze, Silver, and Gold layers',
+
+  repositoryUrl:
+    'https://github.com/PrithiviRaja2003/sql-data-warehouse',
+
+  details: [
+    {
+      title: 'Project Overview',
+      text: [
+        'Developed an end-to-end MySQL data warehouse to integrate CRM and ERP data and transform raw records into structured datasets for business analysis.',
+        'The project follows Medallion Architecture to organise data processing into Bronze, Silver, and Gold layers.'
+      ]
+    },
+    {
+      title: 'Architecture & Implementation',
+      flow: ['CRM + ERP Sources', 'Bronze', 'Silver', 'Gold'],
+      list: [
+        'Bronze: Loaded raw CRM and ERP source data.',
+        'Silver: Cleaned, standardised, and transformed the data.',
+        'Gold: Created business-ready fact and dimension tables for analytical reporting.'
+      ]
+    },
+    {
+      title: 'Data Analysis',
+      list: [
+        'Performed Exploratory Data Analysis using SQL.',
+        'Used joins, CTEs, window functions, and aggregations to analyse business data.',
+        'Analysed customer, product, and sales information.',
+        'Prepared structured datasets for downstream Power BI reporting.'
+      ]
+    },
+    {
+      title: 'Dataset',
+      list: [
+        'Integrated CRM and ERP datasets.',
+        'Created a customer dimension with 18,484 records.',
+        'Created a sales fact table containing 60,398 records.',
+        'Developed a product dimension for product-level analysis.'
+      ]
+    },
+    {
+      title: 'Tools & Technologies',
+      list: [
+        'MySQL for database development and data processing.',
+        'SQL for data loading, cleaning, transformation, and analysis.',
+        'Medallion Architecture for structured data management.'
+      ]
+    }
+  ]
+},
+
+  
+{
+  id: 'sales-customer-dashboard',
+  title: 'Sales & Customer Analytics Dashboard',
+  filters: ['powerbi', 'mysql'],
+  tech: ['Power BI', 'DAX', 'MySQL'],
+  status: 'completed',
+
+  description:
+    'Developed an interactive Power BI dashboard using the Gold layer of my MySQL Data Warehouse to analyze sales performance, customer behaviour, and product trends through dynamic KPIs and visual reports.',
+
+  highlights: [
+    'Connected Power BI to MySQL Gold-layer datasets',
+    'Implemented Star Schema data modeling',
+    'Created 45+ DAX measures for business KPIs',
+    'Developed Sales, Customer, and Product analytics pages',
+    'Built interactive bookmarks, dynamic views, and custom tooltips'
+  ],
+
+  image: 'assets/images/powerbi-dashboard.png',
+  imageAlt: 'Power BI Sales and Customer Analytics dashboard showing KPI cards, sales trends, and category breakdowns',
+
+  repositoryUrl:
+    'https://github.com/PrithiviRaja2003/Sales-and-Customer-Dashboard-Power-BI',
+
+  details: [
+    {
+      title: 'Project Overview',
+      text: [
+        'Developed an interactive Power BI dashboard using the Gold layer of my MySQL Data Warehouse.',
+        'The dashboard brings Sales, Customer, and Product analytics together in one report to support business analysis and decision-making.'
+      ]
+    },
+    {
+      title: 'Data Source & Modeling',
+      flow: ['MySQL Gold Layer', 'Power BI Star Schema', 'Interactive Dashboard'],
+      list: [
+        'Connected MySQL fact and dimension tables to Power BI.',
+        'Implemented a Star Schema using sales, customer, product, and date tables.',
+        'Created a DAX date table to support time-based analysis.'
+      ]
+    },
+    {
+      title: 'Dashboard Analysis',
+      list: [
+        'Sales: Analyzed revenue, order counts, average order value, monthly trends, and product performance.',
+        'Customer: Explored customer demographics, customer acquisition, and monthly acquisition trends.',
+        'Product: Analyzed product counts, average costs, product categories, product lines, and maintenance distribution.'
+      ]
+    },
+    {
+      title: 'DAX & Interactive Features',
+      list: [
+        'Created 45+ DAX measures for KPIs, percentage calculations, growth analysis, and dynamic filtering.',
+        'Used SELECTEDVALUE() for dynamic titles and labels.',
+        'Implemented bookmarks and the Selection Pane to switch between dashboard pages and Chart/Table views.',
+        'Designed custom report-page tooltips with dynamic metrics and SVG-based country flags.',
+        'Added slicers, visual interactions, and one-click filter reset controls.'
+      ]
+    },
+    {
+      title: 'Key Outcomes',
+      list: [
+        'Built a unified dashboard covering sales, customer, and product performance.',
+        'Enabled interactive exploration through dynamic KPIs, slicers, bookmarks, and tooltips.',
+        'Connected the Power BI report directly to the Gold-layer datasets created in the MySQL Data Warehouse project.'
+      ]
+    }
+  ]
+}, 
+{
+  id: 'predictive-maintenance',
+  title: 'Manufacturing Predictive Maintenance Dashboard',
+  filters: ['excel'],
+  tech: ['Microsoft Excel', 'PivotTables', 'PivotCharts', 'Macros'],
+  status: 'completed',
+
+  description:
+    'Developed an interactive Excel dashboard using manufacturing data from 2,000 machines to analyze machine performance, failures, maintenance activities, downtime, and operational trends.',
+
+  highlights: [
+    'Analyzed manufacturing data covering 2,000 machines',
+    'Cleaned and transformed data for analysis',
+    'Created PivotTables, PivotCharts, and dynamic KPI cards',
+    'Built interactive dashboards using slicers',
+    'Automated dashboard operations using recorded macros'
+  ],
+
+  image: 'assets/images/excel-dashboard.png',
+  imageAlt: 'Manufacturing Predictive Maintenance Dashboard developed in Excel showing equipment KPIs, charts, and slicers',
+
+  repositoryUrl:
+    'https://github.com/PrithiviRaja2003/Advanced-Excel-based-Data-Analytics-Project-Predictive-Maintenance-Dashboard',
+
+  details: [
+    {
+      title: 'Project Overview',
+      text: [
+        'Designed and developed an interactive Excel dashboard to analyze machine performance, failures, maintenance activities, downtime, repair costs, and power consumption.',
+        'The project uses a dataset covering 2,000 manufacturing machines to monitor operational performance and identify maintenance-related patterns.'
+      ]
+    },
+    {
+      title: 'Data Preparation & Analysis',
+      list: [
+        'Cleaned unwanted and NULL values and standardized the dataset.',
+        'Created analytical columns for failure risk, maintenance status, recent failures, failure counts, and cost categorization.',
+        'Analyzed shift-wise failures, planned vs. unplanned maintenance, machine age, downtime, and environmental impact.'
+      ]
+    },
+    {
+      title: 'Dashboard Development',
+      list: [
+        'Created dynamic KPI cards to monitor machine and maintenance performance.',
+        'Used PivotTables and PivotCharts to summarize and visualize operational data.',
+        'Added interactive slicers for dynamic filtering and reporting.',
+        'Applied conditional formatting, data bars, and icon sets to highlight important indicators.',
+        'Used hyperlinks for navigation between dashboard sheets.'
+      ]
+    },
+    {
+      title: 'Automation & Tools',
+      list: [
+        'Recorded macros to automate dashboard refresh and slicer reset.',
+        'Implemented dashboard mode and PDF export functionality.',
+        'Developed the workbook using Microsoft Excel and Macro-Enabled Workbook (.xlsm) format.'
+      ]
+    },
+    {
+      title: 'Key Outcomes',
+      list: [
+        'Analyzed operational data covering 2,000 manufacturing machines.',
+        'Built an interactive dashboard for monitoring machine performance and maintenance indicators.',
+        'Presented failure, downtime, and maintenance patterns through dynamic reports.',
+        'Reduced repetitive dashboard operations using recorded macros.'
+      ]
+    }
+  ]
+},
+
   {
     id: 'python-data-analysis',
     title: 'Python Data Analysis',
